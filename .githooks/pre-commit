@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+
+if git diff --cached --name-only --diff-filter=ACMR | grep -Eq '^assets/(css|js)/'; then
+  python3 "$repo_root/scripts/version-assets.py"
+  cd "$repo_root"
+  git add -- ./*.html
+fi
