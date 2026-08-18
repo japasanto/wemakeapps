@@ -72,6 +72,34 @@
       z-index: 0;
     }
 
+    .code-tags {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .code-tag {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      color: rgba(255,255,255,.62);
+      font: 400 var(--size)/1.2 "Courier New", Courier, monospace;
+      white-space: nowrap;
+      opacity: 0;
+      text-shadow: 0 0 8px rgba(255,255,255,.16);
+      transform: translate3d(0, 12px, 0);
+      animation: code-tag-drift var(--duration) ease-in-out forwards;
+    }
+
+    @keyframes code-tag-drift {
+      0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+      22%, 72% { opacity: var(--opacity); }
+      100% { opacity: 0; transform: translate3d(var(--drift), -18px, 0); }
+    }
+
     .page {
       position: relative;
       z-index: 1;
@@ -317,12 +345,15 @@
         animation: none;
         opacity: 0;
       }
+
+      .code-tags { display: none; }
     }
   </style>
 </head>
 
 <body>
   <canvas id="shader" aria-hidden="true"></canvas>
+  <div class="code-tags" aria-hidden="true"></div>
 
   <main class="page">
     <header>
@@ -362,6 +393,7 @@
   </main>
 
   <script src="assets/js/cookies.js?v=89659885bc84"></script>
+  <script src="assets/js/code-tags.js?v=465c6620e8ea"></script>
   <script>
     (() => {
       const canvas = document.getElementById('shader');
